@@ -1,10 +1,10 @@
 -- Insert admin user (password: Admin@123)
-INSERT INTO "Users" ("Username", "Email", "HashedPassword", "Role", "CreatedAt", "UpdatedAt") 
+INSERT INTO Users (username, email, hashed_password, role, created_at, updated_at) 
 VALUES ('admin', 'admin@shop.com', '$2a$11$YourHashedPasswordHere', 'admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
-ON CONFLICT ("Email") DO NOTHING;
+ON CONFLICT (username) DO NOTHING;
 
 -- Insert sample products
-INSERT INTO "Products" ("Name", "Description", "Price", "Stock", "Category", "ImageUrl", "CreatedAt", "UpdatedAt") 
+INSERT INTO Products (name, description, price, stock, category, image_url, created_at, updated_at) 
 VALUES 
 ('Gaming Laptop', 'High-performance laptop with RTX 4060 GPU', 1299.99, 15, 'Electronics', 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 ('Wireless Mouse', 'Ergonomic wireless mouse with RGB lighting', 29.99, 50, 'Electronics', 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),

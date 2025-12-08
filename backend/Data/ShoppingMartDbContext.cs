@@ -22,31 +22,48 @@ namespace ShoppingMartAPI.Data
             // Configure User entity
             modelBuilder.Entity<User>(entity =>
             {
+                entity.ToTable("users");
+                entity.Property(e => e.Id).HasColumnName("id");
+                entity.Property(e => e.Username).HasColumnName("username");
+                entity.Property(e => e.Email).HasColumnName("email");
+                entity.Property(e => e.HashedPassword).HasColumnName("hashed_password");
+                entity.Property(e => e.Role).HasColumnName("role").HasDefaultValue("user");
+                entity.Property(e => e.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("CURRENT_TIMESTAMP");
+                entity.Property(e => e.UpdatedAt).HasColumnName("updated_at").HasDefaultValueSql("CURRENT_TIMESTAMP");
                 entity.HasIndex(e => e.Email).IsUnique();
                 entity.HasIndex(e => e.Username).IsUnique();
-                entity.Property(e => e.Role).HasDefaultValue("user");
-                entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
-                entity.Property(e => e.UpdatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
             });
             
             // Configure Product entity
             modelBuilder.Entity<Product>(entity =>
             {
-                entity.Property(e => e.Price).HasPrecision(10, 2);
-                entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
-                entity.Property(e => e.UpdatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+                entity.ToTable("products");
+                entity.Property(e => e.Id).HasColumnName("id");
+                entity.Property(e => e.Name).HasColumnName("name");
+                entity.Property(e => e.Description).HasColumnName("description");
+                entity.Property(e => e.Price).HasColumnName("price").HasPrecision(10, 2);
+                entity.Property(e => e.Stock).HasColumnName("stock");
+                entity.Property(e => e.Category).HasColumnName("category");
+                entity.Property(e => e.ImageUrl).HasColumnName("image_url");
+                entity.Property(e => e.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("CURRENT_TIMESTAMP");
+                entity.Property(e => e.UpdatedAt).HasColumnName("updated_at").HasDefaultValueSql("CURRENT_TIMESTAMP");
                 
-                entity.HasCheckConstraint("CK_Product_Price", "\"Price\" >= 0");
-                entity.HasCheckConstraint("CK_Product_Stock", "\"Stock\" >= 0");
+                entity.HasCheckConstraint("CK_Product_Price", "\"price\" >= 0");
+                entity.HasCheckConstraint("CK_Product_Stock", "\"stock\" >= 0");
             });
             
             // Configure Cart entity
             modelBuilder.Entity<Cart>(entity =>
             {
+                entity.ToTable("cart");
+                entity.Property(e => e.Id).HasColumnName("id");
+                entity.Property(e => e.UserId).HasColumnName("user_id");
+                entity.Property(e => e.ProductId).HasColumnName("product_id");
+                entity.Property(e => e.Quantity).HasColumnName("quantity");
+                entity.Property(e => e.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("CURRENT_TIMESTAMP");
                 entity.HasIndex(e => new { e.UserId, e.ProductId }).IsUnique();
-                entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
                 
-                entity.HasCheckConstraint("CK_Cart_Quantity", "\"Quantity\" > 0");
+                entity.HasCheckConstraint("CK_Cart_Quantity", "\"quantity\" > 0");
                 
                 entity.HasOne(c => c.User)
                     .WithMany(u => u.CartItems)
@@ -62,12 +79,16 @@ namespace ShoppingMartAPI.Data
             // Configure Order entity
             modelBuilder.Entity<Order>(entity =>
             {
-                entity.Property(e => e.OrderTotal).HasPrecision(10, 2);
-                entity.Property(e => e.Status).HasDefaultValue("Pending");
-                entity.Property(e => e.Timestamp).HasDefaultValueSql("CURRENT_TIMESTAMP");
+                entity.ToTable("orders");
+                entity.Property(e => e.Id).HasColumnName("id");
+                entity.Property(e => e.UserId).HasColumnName("user_id");
+                entity.Property(e => e.OrderTotal).HasColumnName("order_total").HasPrecision(10, 2);
+                entity.Property(e => e.Status).HasColumnName("status").HasDefaultValue("Pending");
+                entity.Property(e => e.ShippingAddress).HasColumnName("shipping_address");
+                entity.Property(e => e.Timestamp).HasColumnName("timestamp").HasDefaultValueSql("CURRENT_TIMESTAMP");
                 
-                entity.HasCheckConstraint("CK_Order_OrderTotal", "\"OrderTotal\" >= 0");
-                entity.HasCheckConstraint("CK_Order_Status", "\"Status\" IN ('Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled')");
+                entity.HasCheckConstraint("CK_Order_OrderTotal", "\"order_total\" >= 0");
+                entity.HasCheckConstraint("CK_Order_Status", "\"status\" IN ('Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled')");
                 
                 entity.HasOne(o => o.User)
                     .WithMany(u => u.Orders)
@@ -78,11 +99,16 @@ namespace ShoppingMartAPI.Data
             // Configure OrderItem entity
             modelBuilder.Entity<OrderItem>(entity =>
             {
-                entity.Property(e => e.Price).HasPrecision(10, 2);
-                entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+                entity.ToTable("orderitems");
+                entity.Property(e => e.Id).HasColumnName("id");
+                entity.Property(e => e.OrderId).HasColumnName("order_id");
+                entity.Property(e => e.ProductId).HasColumnName("product_id");
+                entity.Property(e => e.Quantity).HasColumnName("quantity");
+                entity.Property(e => e.Price).HasColumnName("price").HasPrecision(10, 2);
+                entity.Property(e => e.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("CURRENT_TIMESTAMP");
                 
-                entity.HasCheckConstraint("CK_OrderItem_Quantity", "\"Quantity\" > 0");
-                entity.HasCheckConstraint("CK_OrderItem_Price", "\"Price\" >= 0");
+                entity.HasCheckConstraint("CK_OrderItem_Quantity", "\"quantity\" > 0");
+                entity.HasCheckConstraint("CK_OrderItem_Price", "\"price\" >= 0");
                 
                 entity.HasOne(oi => oi.Order)
                     .WithMany(o => o.OrderItems)

@@ -48,6 +48,21 @@ logs/
 *.sqlite
 *.sqlite3
 
+# Python / Testing
+tests/venv/
+tests/__pycache__/
+tests/.pytest_cache/
+tests/reports/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
 # Environment variables
 .env
 .env.local

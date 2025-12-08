@@ -1,0 +1,88 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: shopping-mart-db
+    environment:
+      POSTGRES_DB: shopping_mart
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init_schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seed_data.sql:/docker-entrypoint-initdb.d/02-seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - shopping-mart-network
+
+  # ASP.NET Core Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: shopping-mart-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=shopping_mart;Username=postgres;Password=postgres;"
+      Jwt__SecretKey: "your-super-secret-key-change-in-production-at-least-32-characters-long"
+      Jwt__Issuer: "shopping-mart-api"
+      Jwt__Audience: "shopping-mart-app"
+      Jwt__ExpirationMinutes: "1440"
+    ports:
+      - "5000:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - shopping-mart-network
+    restart: unless-stopped
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: shopping-mart-frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:5000
+      VITE_APP_NAME: Shopping Mart
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - shopping-mart-network
+    restart: unless-stopped
+
+  # Selenium Test Suite (Optional - uncomment to run tests)
+  # tests:
+  #   build:
+  #     context: ./tests
+  #     dockerfile: Dockerfile
+  #   container_name: shopping-mart-tests
+  #   environment:
+  #     BASE_URL: http://frontend:5173
+  #     API_BASE_URL: http://backend:8080
+  #     HEADLESS: "true"
+  #   volumes:
+  #     - ./tests/reports:/app/reports
+  #   depends_on:
+  #     - frontend
+  #     - backend
+  #   networks:
+  #     - shopping-mart-network
+  #   profiles:
+  #     - test  # Run with: docker-compose --profile test up
+
+volumes:
+  postgres_data:
+
+networks:
+  shopping-mart-network:
+    driver: bridge

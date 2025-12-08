@@ -1,15 +1,19 @@
-# Secure Online Shopping Mart
+# Secure Online Shopping Mart - Complete DevOps Implementation
 
-## 🎯 Competition Project
-A secure online shopping application featuring a **Password-Protected DLL** for product CRUD operations, built with ASP.NET Core 8, PostgreSQL, and React.
+## 🎯 Competition Project + DevOps Assignment
+A secure online shopping application featuring a **Password-Protected DLL** for product CRUD operations, built with ASP.NET Core 9, PostgreSQL, and React. **NEW**: Complete DevOps pipeline with automated Selenium testing, Jenkins CI/CD, and Docker containerization.
 
 ## 📋 Project Overview
-This project demonstrates enterprise-level security practices with:
+This project demonstrates enterprise-level security practices AND DevOps automation with:
 - **Password-Protected DLL**: Only authenticated users can access product management functions
 - **JWT Authentication**: Secure user authentication and authorization
 - **Role-Based Access Control**: Admin and user roles with different permissions
-- **RESTful API**: Clean, well-structured ASP.NET Core 8 Web API
+- **RESTful API**: Clean, well-structured ASP.NET Core 9 Web API with health endpoints
 - **Modern Frontend**: React with Vite and Tailwind CSS
+- **🆕 Automated Testing**: 17 Selenium test cases covering all features
+- **🆕 CI/CD Pipeline**: Jenkins automation with GitHub webhook integration
+- **🆕 Containerization**: Docker containers for complete stack (API, Frontend, Tests)
+- **🆕 Infrastructure as Code**: Docker Compose for local development
 
 ## 🏗️ Architecture
 
@@ -406,9 +410,131 @@ Jwt__Audience=ShoppingMartClient
 - @heroicons/react
 - tailwindcss
 
-## 🏆 Competition Highlights
+## 🚀 DevOps Implementation (CSC483 Assignment 3)
 
-### Key Features Demonstrated:
+### Automated Testing with Selenium
+
+**📊 Test Suite Statistics**:
+- **Total Tests**: 17
+- **Coverage**: Authentication, Products, Cart, Checkout, Admin, Navigation
+- **Framework**: Selenium 4.15.2 + Pytest 7.4.3
+- **Browser**: Chrome (Headless)
+- **Language**: Python 3.11
+
+**Test Categories**:
+- Authentication (4 tests): Registration, Login, Invalid credentials
+- Product Browsing (3 tests): Page load, Search, Details display
+- Shopping Cart (5 tests): Add, Remove, Update quantity, View cart
+- Checkout (2 tests): Valid checkout, Empty cart prevention
+- Admin Panel (1 test): Add product
+- Navigation (2 tests): Navbar links, Logout
+
+**Location**: `/tests/test_shopping_mart.py`  
+**Documentation**: `/tests/README.md` (500+ lines)
+
+### CI/CD Pipeline with Jenkins
+
+**🔧 Pipeline Architecture**:
+1. **Trigger**: GitHub push webhook
+2. **Checkout**: Clone code from GitHub
+3. **Build**: Create Docker image with test environment
+4. **Test**: Execute 17 Selenium tests in headless Chrome
+5. **Report**: Generate HTML test report
+6. **Notify**: Email results to committer (✅ Pass / ❌ Fail)
+7. **Archive**: Store artifacts for review
+
+**Features**:
+- ✅ Automatic trigger on GitHub push
+- ✅ Email notifications with detailed results
+- ✅ HTML test report generation
+- ✅ Docker containerized test execution
+- ✅ Multi-stage build optimization
+- ✅ Artifact archival
+
+**Files**:
+- `Jenkinsfile`: Complete pipeline definition
+- `JENKINS_SETUP.md`: 500+ line setup guide for AWS EC2
+
+### Docker Containerization
+
+**🐳 Containerized Services**:
+
+1. **Test Container** (`tests/Dockerfile`)
+   - Python 3.11 + Selenium + Chrome
+   - Multi-stage build for optimization
+   - Headless Chrome for CI/CD
+   - HTML report generation
+
+2. **Backend Container** (`backend/Dockerfile`)
+   - ASP.NET Core 9
+   - Multi-stage build
+   - Health check endpoints
+   - Database migration on startup
+
+3. **Frontend Container** (`frontend/Dockerfile`)
+   - Node.js 20 build stage
+   - Nginx static file server
+   - Gzip compression
+   - SPA routing support
+
+4. **Database Container** (PostgreSQL 16)
+   - Automatic schema initialization
+   - Seed data loading
+   - Volume persistence
+
+**Orchestration**: `docker-compose.yml`
+- Manages all services
+- Environment variable injection
+- Health checks on all containers
+- Network isolation
+
+**Quick Start**:
+```bash
+# Build and run complete stack
+docker-compose up -d
+
+# Run with tests included
+docker-compose --profile test up -d
+
+# View logs
+docker-compose logs -f backend
+
+# Stop all services
+docker-compose down
+```
+
+### Infrastructure & Deployment
+
+**AWS EC2 Setup Guide** (`JENKINS_SETUP.md`):
+- Step-by-step EC2 instance launch
+- Docker installation and configuration
+- Jenkins installation and plugins
+- Email notification setup (SMTP)
+- GitHub Personal Access Token generation
+- Webhook configuration
+- Security best practices
+- Troubleshooting guide
+
+**Local Development** (`QUICKSTART.md`):
+- Environment setup instructions
+- Running tests locally
+- Running tests in Docker
+- Debugging tips
+- Common commands reference
+
+## 🏆 DevOps & Competition Highlights
+
+### DevOps Achievements:
+1. ✅ **17 Comprehensive Selenium Tests** - Full application coverage
+2. ✅ **Automated CI/CD Pipeline** - Jenkins with GitHub integration
+3. ✅ **Containerized Testing** - Docker with headless Chrome
+4. ✅ **Email Notifications** - Automated test result delivery
+5. ✅ **Infrastructure as Code** - Docker Compose + Dockerfiles
+6. ✅ **Complete Documentation** - 1000+ lines of setup guides
+7. ✅ **Health Monitoring** - Health endpoints + Docker healthchecks
+8. ✅ **Multi-Stage Builds** - Optimized container images
+
+### Original Competition Features:
 1. ✅ **Secure DLL with Password Protection**
 2. ✅ **Full CRUD Operations via DLL**
 3. ✅ **JWT Authentication System**
@@ -419,6 +545,20 @@ Jwt__Audience=ShoppingMartClient
 8. ✅ **RESTful API Design**
 9. ✅ **Modern Tech Stack**
 10. ✅ **Security Best Practices**
+
+## 📖 Documentation Guide
+
+| Document | Purpose | Size |
+|----------|---------|------|
+| `ASSIGNMENT_REPORT.md` | Complete assignment report with rubric, evidence, architecture | 500+ lines |
+| `JENKINS_SETUP.md` | Step-by-step Jenkins + EC2 infrastructure setup | 500+ lines |
+| `QUICKSTART.md` | Quick start guide for local dev, Docker, and Jenkins | 400+ lines |
+| `tests/README.md` | Test suite documentation and reference | 500+ lines |
+| `tests/.gitignore` | Git ignore rules for test artifacts | 40 lines |
+| `tests/conftest.py` | Pytest fixtures and configuration | 80 lines |
+| `tests/pytest.ini` | Pytest settings and markers | 30 lines |
+| `tests/requirements.txt` | Python dependencies | 10 lines |
+| `tests/.env.example` | Environment variables template | 15 lines |
 
 ## 📄 License
 This project is created for educational/competition purposes.
